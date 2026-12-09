@@ -69,30 +69,30 @@ ClinicaVeterinaria/
 
 ## Configuração do Banco de Dados
 
-A persistência está configurada em `src/META-INF/persistence.xml` na unidade `clinicaveterinaria-pu`:
+A persistência está configurada em `src/META-INF/persistence.xml` na unidade `clinicaveterinaria-pu` (já alinhada com a configuração padrão do **XAMPP**):
 
 - **URL JDBC:** `jdbc:mysql://localhost:3306/clinicaveterinariadb`
-- **Usuário:** `<seu_usuario>`
-- **Senha:** `<sua_senha>`
+- **Usuário:** `root` (padrão do XAMPP)
+- **Senha:** vazia `""` (padrão do XAMPP)
 - **Driver:** `com.mysql.cj.jdbc.Driver`
 - **Dialeto Hibernate:** `org.hibernate.dialect.MariaDBDialect`
-- **Geração de schema:** `update` (`jakarta.persistence.schema-generation.database.action`)
+- **Geração de schema:** `update` (`jakarta.persistence.schema-generation.database.action` — cria/atualiza as tabelas automaticamente)
 
 Antes de executar o projeto:
 
-1. Certifique-se de que o servidor MySQL ou MariaDB esteja em execução na porta `3306`.
-2. Crie o banco de dados:
+1. Inicie o módulo **MySQL** (MariaDB) na porta `3306` — por exemplo, pelo painel de controle do **XAMPP**.
+2. Crie o banco de dados pelo **phpMyAdmin** (acessando `http://localhost/phpmyadmin` com o Apache do XAMPP ativo) ou via SQL:
    ```sql
    CREATE DATABASE clinicaveterinariadb;
    ```
-3. Configure seu usuário e senha nas propriedades `jakarta.persistence.jdbc.user` e `jakarta.persistence.jdbc.password` em `src/META-INF/persistence.xml`.
+3. Caso o seu MySQL/MariaDB não use a configuração padrão do XAMPP, ajuste `jakarta.persistence.jdbc.user` e `jakarta.persistence.jdbc.password` em `src/META-INF/persistence.xml`.
 
 ## Como Executar
 
 1. **Pré-requisitos:**
    - JDK 21
    - JavaFX SDK 21
-   - MySQL ou MariaDB rodando localmente
+   - MySQL ou MariaDB rodando localmente (por exemplo, via **XAMPP**)
    - As bibliotecas de persistência e driver JDBC já estão incluídas na pasta `lib/` e configuradas no `.classpath`
 2. **Importando no Eclipse:**
    - Importe o projeto existente (`File > Import... > General > Existing Projects into Workspace`).
