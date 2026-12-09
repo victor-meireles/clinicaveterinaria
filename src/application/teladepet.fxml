@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PetController">
+   <children>
+      <Label layoutX="31.0" layoutY="21.0" text="Nome do Pet:" />
+      <TextField fx:id="txtNome" layoutX="28.0" layoutY="39.0" prefHeight="26.0" prefWidth="175.0" />
+      <Label layoutX="28.0" layoutY="74.0" text="Peso (kg):" />
+      <TextField fx:id="txtPeso" layoutX="27.0" layoutY="92.0" prefHeight="26.0" prefWidth="175.0" />
+      <Label layoutX="28.0" layoutY="128.0" prefHeight="18.0" prefWidth="52.0" text="Espécie:" />
+      <ComboBox fx:id="cbEspecie" layoutX="27.0" layoutY="146.0" prefHeight="26.0" prefWidth="175.0" />
+      <Label layoutX="28.0" layoutY="182.0" text="Tutor:" />
+      <ComboBox fx:id="cbTutor" layoutX="27.0" layoutY="200.0" prefHeight="26.0" prefWidth="175.0" />
+      <Label layoutX="27.0" layoutY="235.0" prefHeight="18.0" prefWidth="121.0" text="Data de Nascimento:" />
+      <DatePicker fx:id="dpDataNascimento" layoutX="27.0" layoutY="253.0" />
+      <Button fx:id="btnSalvar" layoutX="20.0" layoutY="339.0" mnemonicParsing="false" onAction="#onSalvar" text="Salvar" />
+      <Button fx:id="btnExcluir" layoutX="77.0" layoutY="339.0" mnemonicParsing="false" onAction="#onExcluir" text="Apagar" />
+      <Button fx:id="btnCancelar" layoutX="140.0" layoutY="338.0" mnemonicParsing="false" onAction="#onCancelar" prefHeight="26.0" prefWidth="62.0" text="Cancelar" />
+      <TableView fx:id="tbPet" layoutX="220.0" layoutY="38.0" prefHeight="305.0" prefWidth="370.0">
+        <columns>
+          <TableColumn fx:id="colNome" prefWidth="56.79998779296875" text="Nome" />
+          <TableColumn fx:id="colPeso" prefWidth="59.20001220703125" text="Peso (kg)" />
+            <TableColumn fx:id="colEspecie" prefWidth="52.00006103515625" text="Espécie" />
+            <TableColumn fx:id="colTutor" prefWidth="104.79998779296875" text="Tutor" />
+            <TableColumn fx:id="colDataNascimento" prefWidth="106.39996337890625" text="Data" />
+        </columns>
+      </TableView>
+      <Button fx:id="btnVoltar" layoutX="516.0" layoutY="352.0" mnemonicParsing="false" onAction="#onVoltar" prefHeight="26.0" prefWidth="62.0" text="Voltar" />
+      <TextField fx:id="txtPesquisar" layoutX="250.0" layoutY="8.0" prefHeight="26.0" prefWidth="234.0" />
+      <Button fx:id="btnPesquisar" layoutX="503.0" layoutY="8.0" mnemonicParsing="false" onAction="#onPesquisar" prefHeight="26.0" prefWidth="74.0" text="Pesquisar" />
+   </children>
+</AnchorPane>

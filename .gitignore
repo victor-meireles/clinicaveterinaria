@@ -1,0 +1,26 @@
+# Arquivos compilados do Java
+*.class
+bin/
+build/
+target/
+
+# Arquivos empacotados
+*.jar
+*.war
+*.ear
+*.zip
+
+# Configurações locais do Eclipse
+.settings/
+.metadata/
+*.tmp
+*.bak
+*.swp
+*~.nib
+
+# Dependências externas (remova a linha abaixo apenas se precisar subir os JARs)
+lib/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
