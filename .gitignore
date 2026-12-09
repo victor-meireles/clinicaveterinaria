@@ -6,6 +6,7 @@ target/
 
 # Arquivos empacotados
 *.jar
+!lib/*.jar
 *.war
 *.ear
 *.zip
@@ -17,9 +18,6 @@ target/
 *.bak
 *.swp
 *~.nib
-
-# Dependências externas (remova a linha abaixo apenas se precisar subir os JARs)
-lib/
 
 # Arquivos de sistema
 .DS_Store

@@ -93,8 +93,11 @@ Antes de executar o projeto:
    - JDK 21
    - JavaFX SDK 21
    - MySQL ou MariaDB rodando localmente
-   - Bibliotecas da pasta `lib/` adicionadas ao classpath do projeto (o diretório `lib/` está listado no `.gitignore`)
+   - As bibliotecas de persistência e driver JDBC já estão incluídas na pasta `lib/` e configuradas no `.classpath`
 2. **Importando no Eclipse:**
-   - Importe o projeto existente (`Existing Projects into Workspace`).
-   - Ajuste no *Build Path* a biblioteca do **JavaFX SDK 21** conforme o caminho instalado na sua máquina (no `.classpath` atual há referências ao SDK em `C:/JavaFX/javafx-21_windows-x64_bin-sdk/javafx-sdk-21.0.12/lib/`).
-   - Execute a classe `application.Main` informando os argumentos de VM do JavaFX (por exemplo, `--module-path <caminho-para-javafx-lib> --add-modules javafx.controls,javafx.fxml`) caso necessário no seu ambiente.
+   - Importe o projeto existente (`File > Import... > General > Existing Projects into Workspace`).
+   - Crie uma *User Library* chamada `JavaFX` no Eclipse (`Window > Preferences > Java > Build Path > User Libraries > New...`), adicionando os arquivos `.jar` da pasta `lib/` do seu **JavaFX SDK 21** local.
+   - Execute a classe `application.Main` informando os argumentos de VM do JavaFX caso necessário (`Run Configurations > Arguments > VM arguments`):
+     ```text
+     --module-path "<caminho-para-javafx-sdk-21>/lib" --add-modules javafx.controls,javafx.fxml
+     ```
