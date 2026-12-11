@@ -12,13 +12,13 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PetController">
    <children>
       <Label layoutX="31.0" layoutY="21.0" text="Nome do Pet:" />
-      <TextField fx:id="txtNome" layoutX="28.0" layoutY="39.0" prefHeight="26.0" prefWidth="175.0" />
+      <TextField fx:id="txtNome" layoutX="28.0" layoutY="39.0" prefHeight="26.0" prefWidth="175.0" promptText="Nome" />
       <Label layoutX="28.0" layoutY="74.0" text="Peso (kg):" />
-      <TextField fx:id="txtPeso" layoutX="27.0" layoutY="92.0" prefHeight="26.0" prefWidth="175.0" />
+      <TextField fx:id="txtPeso" layoutX="27.0" layoutY="92.0" prefHeight="26.0" prefWidth="175.0" promptText="Peso" />
       <Label layoutX="28.0" layoutY="128.0" prefHeight="18.0" prefWidth="52.0" text="Espécie:" />
-      <ComboBox fx:id="cbEspecie" layoutX="27.0" layoutY="146.0" prefHeight="26.0" prefWidth="175.0" />
+      <ComboBox fx:id="cbEspecie" layoutX="27.0" layoutY="146.0" prefHeight="26.0" prefWidth="175.0" promptText="Selecione a Espécie" />
       <Label layoutX="28.0" layoutY="182.0" text="Tutor:" />
-      <ComboBox fx:id="cbTutor" layoutX="27.0" layoutY="200.0" prefHeight="26.0" prefWidth="175.0" />
+      <ComboBox fx:id="cbTutor" layoutX="27.0" layoutY="200.0" prefHeight="26.0" prefWidth="175.0" promptText="Selecione o Tutor" />
       <Label layoutX="27.0" layoutY="235.0" prefHeight="18.0" prefWidth="121.0" text="Data de Nascimento:" />
       <DatePicker fx:id="dpDataNascimento" layoutX="27.0" layoutY="253.0" />
       <Button fx:id="btnSalvar" layoutX="20.0" layoutY="339.0" mnemonicParsing="false" onAction="#onSalvar" text="Salvar" />
@@ -34,7 +34,7 @@
         </columns>
       </TableView>
       <Button fx:id="btnVoltar" layoutX="516.0" layoutY="352.0" mnemonicParsing="false" onAction="#onVoltar" prefHeight="26.0" prefWidth="62.0" text="Voltar" />
-      <TextField fx:id="txtPesquisar" layoutX="250.0" layoutY="8.0" prefHeight="26.0" prefWidth="234.0" />
+      <TextField fx:id="txtPesquisar" layoutX="250.0" layoutY="8.0" prefHeight="26.0" prefWidth="234.0" promptText="Pesquisar" />
       <Button fx:id="btnPesquisar" layoutX="503.0" layoutY="8.0" mnemonicParsing="false" onAction="#onPesquisar" prefHeight="26.0" prefWidth="74.0" text="Pesquisar" />
    </children>
 </AnchorPane>

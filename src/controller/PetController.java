@@ -1,6 +1,9 @@
 package controller;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Set;
 
 import dao.PetDAO;
 import dao.TutorDAO;
@@ -16,11 +19,13 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
@@ -28,6 +33,9 @@ import model.Pet;
 import model.Tutor;
 
 public class PetController {
+	private static final Set<String> CONECTIVOS = Set.of("da", "de", "do", "das", "dos");
+	private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
 	private PetDAO petDao = new PetDAO();
 	private TutorDAO tutorDao = new TutorDAO();
 
@@ -76,23 +84,34 @@ public class PetController {
 		centralizaColuna(colPeso);
 		centralizaColuna(colEspecie);
 		centralizaColuna(colTutor);
-		centralizaColuna(colDataNascimento);
+		formataColunaData(colDataNascimento);
+		configuraMascaraNome();
 		configuraComboTutor();
+		configuraDatePicker();
+		bloqueiaDatasFuturas();
 		atualizaDadosTabela();
 		configuraBindings();
 	}
 
 	@FXML
 	private void onSalvar() {
-		String nome = txtNome.getText().trim();
+		String nome = formataNome(txtNome.getText());
 		String pesoTexto = txtPeso.getText().trim().replace(",", ".");
 		String especie = cbEspecie.getValue();
 		Tutor tutorSelecionado = cbTutor.getValue();
+		String textoData = dpDataNascimento.getEditor().getText().trim();
 		LocalDate data = dpDataNascimento.getValue();
 
-		if (nome.isEmpty() || pesoTexto.isEmpty() || especie == null || tutorSelecionado == null || data == null) {
+		if (nome.isEmpty() || pesoTexto.isEmpty() || especie == null || tutorSelecionado == null
+				|| (data == null && textoData.isEmpty())) {
 			mostraAlerta(AlertType.WARNING, "Campos obrigatórios",
 					"Preencha nome, peso, espécie, tutor e data!");
+			return;
+		}
+
+		if (data == null) {
+			mostraAlerta(AlertType.WARNING, "Data inválida",
+					"Informe uma data válida no formato dd/MM/aaaa!");
 			return;
 		}
 
@@ -104,7 +123,7 @@ public class PetController {
 				pet = new Pet();
 			}
 
-			pegaValores(pet, peso, tutorSelecionado);
+			pegaValores(pet, nome, peso, tutorSelecionado, data);
 			petDao.salvar(pet);
 			atualizaDadosTabela();
 			limpaFormulario();
@@ -158,7 +177,7 @@ public class PetController {
 					"Não foi possível abrir a tela anterior!: " + e.getMessage());
 		}
 	}
-	
+
 	@FXML
 	void onPesquisar() {
 		tbPet.setItems(FXCollections.observableArrayList(
@@ -171,13 +190,13 @@ public class PetController {
 		colPeso.setCellValueFactory(new PropertyValueFactory<>("peso"));
 		colDataNascimento.setCellValueFactory(new PropertyValueFactory<>("data"));
 		colTutor.setCellValueFactory(cellData -> {
-		    Tutor tutor = cellData.getValue().getDono();
+			Tutor tutor = cellData.getValue().getDono();
 
-		    if (tutor != null) {
-		        return new SimpleStringProperty(tutor.getNome());
-		    }
+			if (tutor != null) {
+				return new SimpleStringProperty(tutor.getNome());
+			}
 
-		    return new SimpleStringProperty("");
+			return new SimpleStringProperty("");
 		});
 	}
 
@@ -199,12 +218,12 @@ public class PetController {
 		});
 	}
 
-	private void pegaValores(Pet pet, double peso, Tutor tutorSelecionado) {
-		pet.setNome(txtNome.getText().trim());
+	private void pegaValores(Pet pet, String nomeFormatado, double peso, Tutor tutorSelecionado, LocalDate data) {
+		pet.setNome(nomeFormatado);
 		pet.setEspecie(cbEspecie.getValue());
 		pet.setPeso(peso);
 		pet.setDono(tutorSelecionado);
-		pet.setData(dpDataNascimento.getValue());
+		pet.setData(data);
 	}
 
 	private void atualizaDadosTabela() {
@@ -217,6 +236,7 @@ public class PetController {
 		cbEspecie.setValue(null);
 		cbTutor.setValue(null);
 		dpDataNascimento.setValue(null);
+		dpDataNascimento.getEditor().clear();
 		tbPet.getSelectionModel().clearSelection();
 		txtNome.requestFocus();
 	}
@@ -244,20 +264,167 @@ public class PetController {
 			}
 		});
 	}
-	
-	private <Celula> void centralizaColuna(TableColumn<Pet, Celula> pet) {
-	    pet.setCellFactory(col -> new TableCell<Pet, Celula>() {
-	        @Override
-	        protected void updateItem(Celula item, boolean empty) {
-	            super.updateItem(item, empty);
-	            setAlignment(Pos.CENTER);
-	            if (empty || item == null) {
-	                setText(null);
-	            } else {
-	                setText(item.toString());
-	            }
-	        }
-	    });
+
+	private void configuraMascaraNome() {
+		txtNome.setTextFormatter(new TextFormatter<>(change -> {
+			if (!change.isContentChange()) {
+				return change;
+			}
+
+			String textoNovo = change.getControlNewText();
+			if (!textoNovo.matches("[\\p{L}\\s'-]*")) {
+				return null;
+			}
+
+			String inserido = change.getText();
+			if (!inserido.isEmpty()) {
+				int inicio = change.getRangeStart();
+				String textoAtual = change.getControlText();
+
+				boolean inicioDePalavra = (inicio == 0)
+						|| Character.isWhitespace(textoAtual.charAt(inicio - 1))
+						|| textoAtual.charAt(inicio - 1) == '-';
+
+				if (inicioDePalavra) {
+					boolean jaTevePalavraAntes = textoAtual.substring(0, inicio).trim().length() > 0;
+					String palavraSeguinte = extraiPalavraSeguinte(textoAtual, change.getRangeEnd());
+					String palavraCompleta = (inserido + palavraSeguinte).trim().toLowerCase();
+
+					boolean evitarMaiuscula = jaTevePalavraAntes
+							&& textoAtual.charAt(inicio - 1) != '-'
+							&& CONECTIVOS.contains(palavraCompleta);
+
+					for (int i = 0; i < inserido.length(); i++) {
+						char c = inserido.charAt(i);
+						if (Character.isLetter(c)) {
+							char letraAjustada = evitarMaiuscula
+									? Character.toLowerCase(c)
+									: Character.toUpperCase(c);
+							String ajustado = inserido.substring(0, i)
+									+ letraAjustada
+									+ inserido.substring(i + 1);
+							change.setText(ajustado);
+							break;
+						}
+					}
+				}
+			}
+
+			return change;
+		}));
+	}
+
+	private String extraiPalavraSeguinte(String texto, int indiceInicial) {
+		StringBuilder sb = new StringBuilder();
+		for (int i = indiceInicial; i < texto.length(); i++) {
+			char c = texto.charAt(i);
+			if (Character.isLetter(c) || c == '\'') {
+				sb.append(c);
+			} else {
+				break;
+			}
+		}
+		return sb.toString();
+	}
+
+	private String formataNome(String texto) {
+		if (texto == null) {
+			return "";
+		}
+
+		String limpo = texto.trim().replaceAll("\\s+", " ");
+		if (limpo.isEmpty()) {
+			return "";
+		}
+
+		String[] palavras = limpo.toLowerCase().split(" ");
+		StringBuilder resultado = new StringBuilder();
+
+		for (int i = 0; i < palavras.length; i++) {
+			String palavra = palavras[i];
+			boolean eConectivo = i > 0 && CONECTIVOS.contains(palavra);
+
+			if (eConectivo) {
+				resultado.append(palavra);
+			} else {
+				resultado.append(Character.toUpperCase(palavra.charAt(0)))
+						.append(palavra.substring(1));
+			}
+
+			if (i < palavras.length - 1) {
+				resultado.append(" ");
+			}
+		}
+
+		return resultado.toString();
+	}
+
+	private <Celula> void centralizaColuna(TableColumn<Pet, Celula> coluna) {
+		coluna.setCellFactory(col -> new TableCell<Pet, Celula>() {
+			@Override
+			protected void updateItem(Celula item, boolean empty) {
+				super.updateItem(item, empty);
+				setAlignment(Pos.CENTER);
+				if (empty || item == null) {
+					setText(null);
+				} else {
+					setText(item.toString());
+				}
+			}
+		});
+	}
+
+	private void formataColunaData(TableColumn<Pet, LocalDate> coluna) {
+		coluna.setCellFactory(col -> new TableCell<Pet, LocalDate>() {
+			@Override
+			protected void updateItem(LocalDate item, boolean empty) {
+				super.updateItem(item, empty);
+				setAlignment(Pos.CENTER);
+				if (empty || item == null) {
+					setText(null);
+				} else {
+					setText(FORMATO_DATA.format(item));
+				}
+			}
+		});
+	}
+
+	private void configuraDatePicker() {
+		dpDataNascimento.setPromptText("dd/MM/aaaa");
+
+		dpDataNascimento.setConverter(new StringConverter<LocalDate>() {
+			@Override
+			public String toString(LocalDate data) {
+				if (data == null) {
+					return "";
+				}
+				return FORMATO_DATA.format(data);
+			}
+
+			@Override
+			public LocalDate fromString(String texto) {
+				if (texto == null || texto.trim().isEmpty()) {
+					return null;
+				}
+				try {
+					return LocalDate.parse(texto.trim(), FORMATO_DATA);
+				} catch (DateTimeParseException e) {
+					return null;
+				}
+			}
+		});
+	}
+
+	private void bloqueiaDatasFuturas() {
+		dpDataNascimento.setDayCellFactory(picker -> new DateCell() {
+			@Override
+			public void updateItem(LocalDate data, boolean empty) {
+				super.updateItem(data, empty);
+				if (!empty && data != null && data.isAfter(LocalDate.now())) {
+					setDisable(true);
+				}
+			}
+		});
 	}
 
 	private void mostraAlerta(AlertType tipo, String titulo, String mensagem) {

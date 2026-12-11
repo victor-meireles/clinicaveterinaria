@@ -10,11 +10,11 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TutorController">
    <children>
       <Label layoutX="28.0" layoutY="22.0" text="Nome do Tutor:" />
-      <TextField fx:id="txtNome" layoutX="29.0" layoutY="40.0" prefHeight="26.0" prefWidth="179.0" />
+      <TextField fx:id="txtNome" layoutX="29.0" layoutY="40.0" prefHeight="26.0" prefWidth="179.0" promptText="Nome" />
       <Label layoutX="29.0" layoutY="80.0" text="Telefone:" />
-      <TextField fx:id="txtTelefone" layoutX="30.0" layoutY="98.0" prefHeight="26.0" prefWidth="179.0" />
+      <TextField fx:id="txtTelefone" layoutX="30.0" layoutY="98.0" prefHeight="26.0" prefWidth="179.0" promptText="(XX) XXXXX-XXXX" />
       <Label layoutX="28.0" layoutY="136.0" text="CPF:" />
-      <TextField fx:id="txtCPF" layoutX="30.0" layoutY="154.0" prefHeight="26.0" prefWidth="179.0" />
+      <TextField fx:id="txtCPF" layoutX="30.0" layoutY="154.0" prefHeight="26.0" prefWidth="179.0" promptText="XXX.XXX.XXX-XX" />
       <Button fx:id="btnSalvar" layoutX="16.0" layoutY="339.0" mnemonicParsing="false" onAction="#onSalvar" prefHeight="26.0" prefWidth="50.0" text="Salvar" />
       <Button fx:id="btnExcluir" layoutX="78.0" layoutY="339.0" mnemonicParsing="false" onAction="#onExcluir" prefHeight="26.0" prefWidth="50.0" text="Excluir" />
       <Button fx:id="btnCancelar" layoutX="137.0" layoutY="339.0" mnemonicParsing="false" onAction="#onCancelar" prefHeight="26.0" prefWidth="62.0" text="Cancelar" />
