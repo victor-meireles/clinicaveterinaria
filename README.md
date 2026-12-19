@@ -35,11 +35,7 @@ ClinicaVeterinaria/
     ├── META-INF/
     │   └── persistence.xml       # Configuração da unidade de persistência (clinicaveterinaria-pu)
     ├── application/
-    │   ├── Main.java             # Classe principal JavaFX
-    │   ├── application.css       # Folha de estilos legada
-    │   ├── telaprincipal.fxml    # Layout legado da tela inicial
-    │   ├── teladetutor.fxml      # Layout legado da tela de tutores
-    │   └── teladepet.fxml        # Layout legado da tela de pets
+    │   └── Main.java             # Classe principal JavaFX
     ├── controller/
     │   ├── TelaPrincipalController.java
     │   ├── TutorController.java
