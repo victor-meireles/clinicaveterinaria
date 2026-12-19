@@ -20,12 +20,12 @@ public class TelaPrincipalController {
 
 	@FXML
 	private void onPet() {
-		trocaCena("/application/teladepet.fxml", btnPet, "Não foi possível abrir a tela de cadastro de pets!");
+		trocaCena("/view/teladepet.fxml", btnPet, "Não foi possível abrir a tela de cadastro de pets!");
 	}
 
 	@FXML
 	private void onTutor() {
-		trocaCena("/application/teladetutor.fxml", btnTutor, "Não foi possível abrir a tela de cadastro de tutores!");
+		trocaCena("/view/teladetutor.fxml", btnTutor, "Não foi possível abrir a tela de cadastro de tutores!");
 	}
 
 	private void trocaCena(String caminhoFxml, Node origem, String mensagemErro) {
@@ -35,7 +35,7 @@ public class TelaPrincipalController {
 
 			Stage stage = (Stage) origem.getScene().getWindow();
 			Scene scene = new Scene(root);
-			scene.getStylesheets().add(getClass().getResource("/application/application.css").toExternalForm());
+			scene.getStylesheets().add(getClass().getResource("/view/application.css").toExternalForm());
 			stage.setScene(scene);
 			stage.show();
 		} catch (Exception e) {

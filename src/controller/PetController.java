@@ -166,7 +166,7 @@ public class PetController {
 	@FXML
 	public void onVoltar() {
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/application/telaprincipal.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/telaprincipal.fxml"));
 			Parent root = loader.load();
 
 			Stage stage = (Stage) btnVoltar.getScene().getWindow();
