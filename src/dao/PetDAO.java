@@ -74,20 +74,6 @@ public class PetDAO {
 				em.close();
 			}
 		}
-		
-		public List<Pet> pesquisarPorNome(String nome) {
-		    EntityManager em = getEntityManager();
-		    try {
-		        CriteriaBuilder cb = em.getCriteriaBuilder();
-		        CriteriaQuery<Pet> cq = cb.createQuery(Pet.class);
-		        Root<Pet> root = cq.from(Pet.class);
-		        cq.select(root).where(cb.like(root.get("nome"), "%" + nome + "%"));
-		        //select * from pet where nome like %na%;
-		        return em.createQuery(cq).getResultList();
-		    } finally {
-		        em.close();
-		    }
-		}
 		   
 		public List<Pet> pesquisaPorNome(String nome) {
 		    EntityManager em = getEntityManager();
