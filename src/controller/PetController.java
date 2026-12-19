@@ -3,6 +3,7 @@ package controller;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.Optional;
 import java.util.Set;
 
 import dao.PetDAO;
@@ -18,6 +19,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
@@ -146,6 +148,16 @@ public class PetController {
 			return;
 		}
 
+		Alert confirmacao = new Alert(AlertType.CONFIRMATION);
+		confirmacao.setTitle("Confirmar exclusão");
+		confirmacao.setHeaderText("Excluir pet");
+		confirmacao.setContentText("Deseja realmente excluir o pet \"" + selecionado.getNome() + "\"?");
+
+		Optional<ButtonType> resposta = confirmacao.showAndWait();
+		if (resposta.isEmpty() || resposta.get() != ButtonType.OK) {
+			return;
+		}
+
 		try {
 			petDao.excluir(selecionado.getId());
 			atualizaDadosTabela();
@@ -157,7 +169,7 @@ public class PetController {
 					"Não foi possível excluir o pet: " + e.getMessage());
 		}
 	}
-
+	
 	@FXML
 	private void onCancelar() {
 		limpaFormulario();

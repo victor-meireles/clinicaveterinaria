@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.Optional;
 import java.util.Set;
 
 import dao.TutorDAO;
@@ -13,6 +14,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -112,6 +114,16 @@ public class TutorController {
 		if (selecionado == null) {
 			mostraAlerta(AlertType.WARNING, "Nenhum tutor selecionado",
 					"Selecione um tutor para excluir!");
+			return;
+		}
+
+		Alert confirmacao = new Alert(AlertType.CONFIRMATION);
+		confirmacao.setTitle("Confirmar exclusão");
+		confirmacao.setHeaderText("Excluir tutor");
+		confirmacao.setContentText("Deseja realmente excluir o tutor \"" + selecionado.getNome() + "\"?");
+
+		Optional<ButtonType> resposta = confirmacao.showAndWait();
+		if (resposta.isEmpty() || resposta.get() != ButtonType.OK) {
 			return;
 		}
 
