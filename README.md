@@ -6,15 +6,16 @@ Aplicação desktop em Java para gerenciamento de tutores e pets de uma clínica
 
 - **Tela Principal** (`telaprincipal.fxml`): menu inicial com acesso às telas de gerenciamento de **Pets** e **Tutores**.
 - **Gerenciamento de Tutores** (`teladetutor.fxml` / `TutorController`):
-  - Cadastro e edição de tutores (`nome`, `telefone`, `cpf`).
+  - Cadastro e edição de tutores (`nome`, `telefone`, `cpf`), com máscaras de telefone/CPF e formatação automática do nome.
   - Listagem ordenada alfabeticamente por nome em `TableView`.
-  - Exclusão de tutor selecionado e limpeza do formulário.
+  - Exclusão de tutor selecionado com diálogo de confirmação (e tratamento de vínculo com pets) e limpeza do formulário.
   - Validação de campos obrigatórios e controle de habilitação dos botões.
 - **Gerenciamento de Pets** (`teladepet.fxml` / `PetController`):
   - Cadastro e edição de pets (`nome`, `peso`, `especie`, `dono` / tutor e `data` de nascimento).
+  - Formatação automática do nome e validação de data no formato `dd/MM/yyyy`, com bloqueio de datas futuras.
   - Seleção de espécie pré-definida (`Cachorro`, `Gato`, `Ave`, `Roedor`) e vínculo com um `Tutor` cadastrado (`ManyToOne`).
   - Pesquisa de pets por nome utilizando JPA Criteria API (`LIKE`).
-  - Exclusão de pet selecionado e listagem completa em `TableView`.
+  - Exclusão de pet selecionado com diálogo de confirmação e listagem completa em `TableView`.
 
 ## Tecnologias Utilizadas
 
@@ -35,10 +36,10 @@ ClinicaVeterinaria/
     │   └── persistence.xml       # Configuração da unidade de persistência (clinicaveterinaria-pu)
     ├── application/
     │   ├── Main.java             # Classe principal JavaFX
-    │   ├── application.css       # Folha de estilos da aplicação
-    │   ├── telaprincipal.fxml    # Layout da tela inicial
-    │   ├── teladetutor.fxml      # Layout da tela de tutores
-    │   └── teladepet.fxml        # Layout da tela de pets
+    │   ├── application.css       # Folha de estilos legada
+    │   ├── telaprincipal.fxml    # Layout legado da tela inicial
+    │   ├── teladetutor.fxml      # Layout legado da tela de tutores
+    │   └── teladepet.fxml        # Layout legado da tela de pets
     ├── controller/
     │   ├── TelaPrincipalController.java
     │   ├── TutorController.java
@@ -46,9 +47,14 @@ ClinicaVeterinaria/
     ├── dao/
     │   ├── TutorDAO.java
     │   └── PetDAO.java
-    └── model/
-        ├── Tutor.java
-        └── Pet.java
+    ├── model/
+    │   ├── Tutor.java
+    │   └── Pet.java
+    └── view/
+        ├── application.css       # Folha de estilos da aplicação
+        ├── telaprincipal.fxml    # Layout da tela inicial
+        ├── teladetutor.fxml      # Layout da tela de tutores
+        └── teladepet.fxml        # Layout da tela de pets
 ```
 
 ## Modelo de Dados
